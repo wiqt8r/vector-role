@@ -1,0 +1,22 @@
+---
+dependency:
+  name: shell
+  command: /bin/true
+
+driver:
+  name: podman
+
+platforms:
+  - name: instance
+    image: docker.io/aragast/netology:latest
+    pre_build_image: true
+
+provisioner:
+  name: ansible
+  playbooks:
+    converge: converge.yml
+
+verifier:
+  name: ansible
+  playbooks:
+    verify: verify.yml

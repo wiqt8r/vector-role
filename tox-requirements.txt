@@ -1,0 +1,6 @@
+selinux
+lxml
+molecule
+molecule_podman
+jmespath
+ansible-core>=2.11,<2.12

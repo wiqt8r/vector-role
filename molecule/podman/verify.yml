@@ -1,0 +1,30 @@
+---
+- name: Verify podman scenario
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Check that vector binary exists
+      ansible.builtin.stat:
+        path: /usr/local/bin/vector
+      register: vector_bin
+
+    - name: Assert that vector binary exists and is executable
+      ansible.builtin.assert:
+        that:
+          - vector_bin.stat.exists
+          - vector_bin.stat.xusr | default(false)
+        fail_msg: "Vector binary is missing or not executable at /usr/local/bin/vector"
+        success_msg: "Vector binary is present and executable at /usr/local/bin/vector"
+
+    - name: Check that vector config exists
+      ansible.builtin.stat:
+        path: /etc/vector/vector.yml
+      register: vector_cfg
+
+    - name: Assert that vector config exists
+      ansible.builtin.assert:
+        that:
+          - vector_cfg.stat.exists
+        fail_msg: "Vector config is missing at /etc/vector/vector.yml"
+        success_msg: "Vector config is present at /etc/vector/vector.yml"

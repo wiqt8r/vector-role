@@ -1,0 +1,10 @@
+---
+- name: Converge podman scenario
+  hosts: all
+  gather_facts: false
+
+  vars:
+    vector_use_become: false
+
+  roles:
+    - role: vector-role
